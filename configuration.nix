@@ -5,7 +5,7 @@
 {
   imports = [
     ./hardware-configuration.nix
-    ./nvidia.nix
+    ./portable.nix
     ./services.nix
     ./packages.nix
     ./spotify.nix
@@ -31,7 +31,6 @@
 
   # --- Kernel settings --- #
   boot.kernelPackages = pkgs.linuxPackages_latest;
-  boot.kernelModules = [ "hid-nintendo" "uinput" ];
 
   networking.hostName = "chomu-owo";
   networking.networkmanager.enable = true;
@@ -41,7 +40,6 @@
     enable = true;
     powerOnBoot = true;
   };
-  hardware.uinput.enable = true;
 
   # --- Enable flakes and nix-command --- #
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
@@ -52,7 +50,7 @@
   # --- Select internationalisation properties --- #
   console = {
     font = "Lat2-Terminus16";
-    keyMap = "tr";
+    keyMap = "trq";
   };
 
   # --- Enable sound --- #
@@ -62,8 +60,9 @@
   };
 
   users.defaultUserShell = pkgs.zsh;
-  users.users.omori = {
+  users.users.chomu = {
     isNormalUser = true;
+    description = "chomusuke";
     extraGroups = [ "wheel" ];
   };
 
@@ -86,19 +85,24 @@
   # --- Enable Polkit --- #
   security.polkit.enable = true;
 
-  # --- Enable niri and SDDM --- #
+  # --- Enable niri and greetd --- #
   programs.niri.enable = true;
-  services.displayManager.sddm = {
+  services.greetd = {
     enable = true;
-    wayland.enable = true;
-
-    theme = "${pkgs.where-is-my-sddm-theme}/share/sddm/themes/where_is_my_sddm_theme";
-
-    extraPackages = with pkgs; [
-      where-is-my-sddm-theme
-      kdePackages.qtdeclarative
-      kdePackages.qt5compat
-    ];
+    settings = {
+      default_session = {
+        command = "${lib.getExe pkgs.tuigreet} --time --remember --remember-session --asterisks --cmd niri-session";
+        user = "greeter";
+      };
+    };
+  };
+  
+  # --- Add fingerprint sensor things --- #
+  services.fprintd.enable = true;
+  security.pam.services = {
+    sudo.fprintAuth = true;
+    hyprlock.fprintAuth = false;
+    greetd.fprintAuth = true;
   };
 
   # --- Delete generations older than 3 days --- #
@@ -144,6 +148,6 @@
     VISUAL = "hx";
   }; 
 
-  system.stateVersion = "26.05"; # Do NOT change this!
+  system.stateVersion = "26.11"; # Do NOT change this!
 }
 
