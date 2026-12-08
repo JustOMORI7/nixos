@@ -8,7 +8,6 @@ To use these:
 $ nix-shell -p git
 $ sudo mv /etc/nixos /etc/nixos.bak
 $ sudo git clone https://github.com/JustOMORI7/nixos /etc/nixos
-$ sudo rm /etc/nixos/hardware-configuration.nix
 $ sudo cp /etc/nixos.bak/hardware-configuration.nix /etc/nixos/hardware-configuration.nix
 $ sudo nixos-rebuild switch 
 ```
