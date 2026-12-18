@@ -32,8 +32,11 @@
   # --- Kernel settings --- #
   boot.kernelPackages = pkgs.linuxPackages_latest;
 
-  networking.hostName = "chomu-owo";
-  networking.networkmanager.enable = true;
+  networking = {
+    hostName = "chomu-owo";
+    networkmanager.enable = true;
+    firewall.allowedTCPPorts = [ 11434 ];
+  };
 
   # --- Enable bluetooth --- #
   hardware.bluetooth = {
@@ -80,6 +83,7 @@
   fonts.packages = with pkgs; [
     nerd-fonts.jetbrains-mono
     nerd-fonts.caskaydia-mono
+    inter ibm-plex rubik
   ];
 
   # --- Enable Polkit --- #
@@ -138,7 +142,12 @@
       ls = "eza --icons always";
       shx = "EDITOR=hx sudoedit";
       cat = "bat";
-      ytdl-opus = ''nix run github:NixOS/nixpkgs/nixos-unstable#yt-dlp -- -f "ba[acodec=opus]/ba" --extract-audio --audio-format opus --audio-quality 96k --embed-thumbnail --embed-metadata --ppa "ThumbnailsConvertor+ffmpeg:-vf crop=\'min(iw\,ih):min(iw\,ih)\'" -o "%(uploader)s - %(title)s.%(ext)s"'';
+
+      start-ollama="pkill -9 ollama 2>/dev/null; pkill -9 llama-server 2>/dev/null; OLLAMA_VULKAN=1 OLLAMA_IGPU_ENABLE=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_HOST=0.0.0.0 ollama serve";
+      
+      turbo-on = "echo 1 | sudo tee /sys/devices/system/cpu/cpufreq/boost";
+      turbo-off = "echo 0 | sudo tee /sys/devices/system/cpu/cpufreq/boost";
+      turbo-mode = "cat /sys/devices/system/cpu/cpufreq/boost";
     };
   };
 
