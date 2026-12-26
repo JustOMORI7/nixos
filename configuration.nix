@@ -35,7 +35,10 @@
   networking = {
     hostName = "chomu-owo";
     networkmanager.enable = true;
-    firewall.allowedTCPPorts = [ 11434 ];
+    firewall = {
+      allowedTCPPorts = [ 11434 ];
+      allowedUDPPorts = [ 5353 ];
+    };
   };
 
   # --- Enable bluetooth --- #
@@ -109,11 +112,12 @@
     greetd.fprintAuth = true;
   };
 
-  # --- Delete generations older than 3 days --- #
+  # --- Auto-optimize disk usage --- #
+  nix.settings.auto-optimise-store = true;
   nix.gc = {
     automatic = true;
     dates = "daily";
-    options = "--delete-older-than 3d";
+    options = "--delete-older-than 7d";
   };
 
   # --- Enable Flatpak --- #
@@ -142,6 +146,8 @@
       ls = "eza --icons always";
       shx = "EDITOR=hx sudoedit";
       cat = "bat";
+
+      aria = "aria2c -s8 -x8";
 
       start-ollama="pkill -9 ollama 2>/dev/null; pkill -9 llama-server 2>/dev/null; OLLAMA_VULKAN=1 OLLAMA_IGPU_ENABLE=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_HOST=0.0.0.0 ollama serve";
       

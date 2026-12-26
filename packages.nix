@@ -11,5 +11,6 @@
     cliphist awww fzf wl-clipboard hyprpicker imagemagick unzip unrar
     swaybg upscayl fd bat flowblade lolcat cowsay yazi tesseract
     qbittorrent mate-polkit easyeffects vesktop opencode ollama-vulkan
+    heroic aria2 osu-lazer
   ];
 }

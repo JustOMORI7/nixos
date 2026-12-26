@@ -11,10 +11,6 @@
     };
     gvfs.enable = true;
     printing.enable = true;
-    qbittorrent = {
-      enable = true;
-      user = "chomu";
-    };
     blueman.enable = true;
     tumbler.enable = true;
     zapret = {
