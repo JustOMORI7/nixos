@@ -103,6 +103,8 @@
       };
     };
   };
+
+  documentation.doc.enable = false; # Because of a bug
   
   # --- Add fingerprint sensor things --- #
   services.fprintd.enable = true;
@@ -149,8 +151,6 @@
 
       aria = "aria2c -s8 -x8";
 
-      start-ollama="pkill -9 ollama 2>/dev/null; pkill -9 llama-server 2>/dev/null; OLLAMA_VULKAN=1 OLLAMA_IGPU_ENABLE=1 OLLAMA_CONTEXT_LENGTH=8192 OLLAMA_HOST=0.0.0.0 ollama serve";
-      
       turbo-on = "echo 1 | sudo tee /sys/devices/system/cpu/cpufreq/boost";
       turbo-off = "echo 0 | sudo tee /sys/devices/system/cpu/cpufreq/boost";
       turbo-mode = "cat /sys/devices/system/cpu/cpufreq/boost";
